@@ -1,0 +1,9 @@
+# Local AI, started by hand: systemctl --user start ollama. Models live in ~/.ollama/models
+[Unit]
+Description=Ollama (local AI)
+
+[Service]
+# AMD only: Vulkan measured about 30% faster than ROCm on an RX 6700 XT. Leave this line out on NVIDIA.
+Environment=OLLAMA_VULKAN=1 HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
+ExecStart=/usr/bin/ollama serve
+Restart=on-failure

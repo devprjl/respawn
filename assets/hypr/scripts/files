@@ -1,0 +1,4 @@
+#!/bin/sh
+# Super+E: find a file in the home folder and open it
+cd "$HOME" || exit 1
+f=$(fd --type f --exclude node_modules --exclude .git . | "$HOME/.config/hypr/scripts/menu" --dmenu --prompt 'file  ' --width 90) && [ -n "$f" ] && exec xdg-open "$HOME/$f"

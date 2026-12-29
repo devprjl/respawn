@@ -1,0 +1,5 @@
+#!/bin/sh
+# fuzzel in the current light or dark look; opens the launcher, or closes it if it's open
+[ $# -eq 0 ] && pkill -x fuzzel && exit
+c=fuzzel; [ "$(gsettings get org.gnome.desktop.interface color-scheme)" = "'prefer-dark'" ] || c=light
+exec fuzzel --config "$HOME/.config/fuzzel/$c.ini" "$@"

@@ -1,0 +1,342 @@
+{
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "copyOnSelect": false,
+  "theme": "system",
+  "useAcrylicInTabRow": false,
+  "profiles": {
+    "defaults": {
+      "font": {
+        "face": "Iosevka Nerd Font Mono",
+        "size": 13
+      },
+      "padding": "6",
+      "bellStyle": "none",
+      "historySize": 20000,
+      "colorScheme": {
+        "dark": "Black and red dark",
+        "light": "Black and red light"
+      }
+    }
+  },
+  "schemes": [
+    {
+      "name": "Black and red dark",
+      "background": "#0a0a0b",
+      "foreground": "#ededef",
+      "cursorColor": "#e5484d",
+      "selectionBackground": "#4a1518",
+      "black": "#1e1e22",
+      "brightBlack": "#6c6c75",
+      "red": "#f2555a",
+      "brightRed": "#ff7b80",
+      "green": "#5fd38d",
+      "brightGreen": "#86e5ab",
+      "yellow": "#f5c46b",
+      "brightYellow": "#ffd98f",
+      "blue": "#7aa8f7",
+      "brightBlue": "#a1c2ff",
+      "purple": "#c792ea",
+      "brightPurple": "#dcb3f5",
+      "cyan": "#6fcfd6",
+      "brightCyan": "#98e3e8",
+      "white": "#c9c9cf",
+      "brightWhite": "#ffffff"
+    },
+    {
+      "name": "Black and red light",
+      "background": "#f7f7f5",
+      "foreground": "#1a1a1c",
+      "cursorColor": "#c62a2f",
+      "selectionBackground": "#f6c9ca",
+      "black": "#1a1a1c",
+      "brightBlack": "#6e6e76",
+      "red": "#c62a2f",
+      "brightRed": "#a81e24",
+      "green": "#1a7f43",
+      "brightGreen": "#126334",
+      "yellow": "#8f5b00",
+      "brightYellow": "#744900",
+      "blue": "#1f5fbf",
+      "brightBlue": "#184c99",
+      "purple": "#8a3fb0",
+      "brightPurple": "#6f3090",
+      "cyan": "#0f7680",
+      "brightCyan": "#0b5c64",
+      "white": "#6b6b72",
+      "brightWhite": "#3a3a3f"
+    }
+  ],
+  "actions": [
+    {
+      "command": {
+        "action": "newTab"
+      },
+      "id": "User.respawn.newTab"
+    },
+    {
+      "command": "nextTab",
+      "id": "User.respawn.nextTab"
+    },
+    {
+      "command": "prevTab",
+      "id": "User.respawn.prevTab"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 0
+      },
+      "id": "User.respawn.switchToTab0"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 1
+      },
+      "id": "User.respawn.switchToTab1"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 2
+      },
+      "id": "User.respawn.switchToTab2"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 3
+      },
+      "id": "User.respawn.switchToTab3"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 4
+      },
+      "id": "User.respawn.switchToTab4"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 5
+      },
+      "id": "User.respawn.switchToTab5"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 6
+      },
+      "id": "User.respawn.switchToTab6"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 7
+      },
+      "id": "User.respawn.switchToTab7"
+    },
+    {
+      "command": {
+        "action": "switchToTab",
+        "index": 8
+      },
+      "id": "User.respawn.switchToTab8"
+    },
+    {
+      "command": {
+        "action": "splitPane",
+        "split": "right",
+        "splitMode": "duplicate"
+      },
+      "id": "User.respawn.splitPanerightduplicate"
+    },
+    {
+      "command": {
+        "action": "splitPane",
+        "split": "down",
+        "splitMode": "duplicate"
+      },
+      "id": "User.respawn.splitPanedownduplicate"
+    },
+    {
+      "command": {
+        "action": "moveFocus",
+        "direction": "left"
+      },
+      "id": "User.respawn.moveFocusleft"
+    },
+    {
+      "command": {
+        "action": "moveFocus",
+        "direction": "down"
+      },
+      "id": "User.respawn.moveFocusdown"
+    },
+    {
+      "command": {
+        "action": "moveFocus",
+        "direction": "up"
+      },
+      "id": "User.respawn.moveFocusup"
+    },
+    {
+      "command": {
+        "action": "moveFocus",
+        "direction": "right"
+      },
+      "id": "User.respawn.moveFocusright"
+    },
+    {
+      "command": "closePane",
+      "id": "User.respawn.closePane"
+    },
+    {
+      "command": "togglePaneZoom",
+      "id": "User.respawn.togglePaneZoom"
+    },
+    {
+      "command": {
+        "action": "resizePane",
+        "direction": "left"
+      },
+      "id": "User.respawn.resizePaneleft"
+    },
+    {
+      "command": {
+        "action": "resizePane",
+        "direction": "down"
+      },
+      "id": "User.respawn.resizePanedown"
+    },
+    {
+      "command": {
+        "action": "resizePane",
+        "direction": "up"
+      },
+      "id": "User.respawn.resizePaneup"
+    },
+    {
+      "command": {
+        "action": "resizePane",
+        "direction": "right"
+      },
+      "id": "User.respawn.resizePaneright"
+    },
+    {
+      "command": "openTabRenamer",
+      "id": "User.respawn.openTabRenamer"
+    },
+    {
+      "command": "tabSearch",
+      "id": "User.respawn.tabSearch"
+    }
+  ],
+  "keybindings": [
+    {
+      "id": "User.respawn.newTab",
+      "keys": "ctrl+t"
+    },
+    {
+      "id": "User.respawn.nextTab",
+      "keys": "ctrl+tab"
+    },
+    {
+      "id": "User.respawn.prevTab",
+      "keys": "ctrl+shift+tab"
+    },
+    {
+      "id": "User.respawn.switchToTab0",
+      "keys": "alt+1"
+    },
+    {
+      "id": "User.respawn.switchToTab1",
+      "keys": "alt+2"
+    },
+    {
+      "id": "User.respawn.switchToTab2",
+      "keys": "alt+3"
+    },
+    {
+      "id": "User.respawn.switchToTab3",
+      "keys": "alt+4"
+    },
+    {
+      "id": "User.respawn.switchToTab4",
+      "keys": "alt+5"
+    },
+    {
+      "id": "User.respawn.switchToTab5",
+      "keys": "alt+6"
+    },
+    {
+      "id": "User.respawn.switchToTab6",
+      "keys": "alt+7"
+    },
+    {
+      "id": "User.respawn.switchToTab7",
+      "keys": "alt+8"
+    },
+    {
+      "id": "User.respawn.switchToTab8",
+      "keys": "alt+9"
+    },
+    {
+      "id": "User.respawn.splitPanerightduplicate",
+      "keys": "alt+d"
+    },
+    {
+      "id": "User.respawn.splitPanedownduplicate",
+      "keys": "alt+shift+d"
+    },
+    {
+      "id": "User.respawn.moveFocusleft",
+      "keys": "alt+shift+h"
+    },
+    {
+      "id": "User.respawn.moveFocusdown",
+      "keys": "alt+shift+j"
+    },
+    {
+      "id": "User.respawn.moveFocusup",
+      "keys": "alt+shift+k"
+    },
+    {
+      "id": "User.respawn.moveFocusright",
+      "keys": "alt+shift+l"
+    },
+    {
+      "id": "User.respawn.closePane",
+      "keys": "alt+w"
+    },
+    {
+      "id": "User.respawn.togglePaneZoom",
+      "keys": "alt+enter"
+    },
+    {
+      "id": "User.respawn.resizePaneleft",
+      "keys": "ctrl+alt+h"
+    },
+    {
+      "id": "User.respawn.resizePanedown",
+      "keys": "ctrl+alt+j"
+    },
+    {
+      "id": "User.respawn.resizePaneup",
+      "keys": "ctrl+alt+k"
+    },
+    {
+      "id": "User.respawn.resizePaneright",
+      "keys": "ctrl+alt+l"
+    },
+    {
+      "id": "User.respawn.openTabRenamer",
+      "keys": "alt+shift+r"
+    },
+    {
+      "id": "User.respawn.tabSearch",
+      "keys": "alt+\\"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Black and red",
+  "dark": {
+    "name": "Black and red", "matugen_type": "scheme-fidelity",
+    "primary": "#e5484d", "primaryText": "#ffffff", "primaryContainer": "#4a1518", "secondary": "#b8b8bd",
+    "surfaceTint": "#e5484d", "surface": "#0f0f11", "surfaceText": "#ededef", "surfaceVariant": "#26262a", "surfaceVariantText": "#a0a0a8",
+    "surfaceContainerLowest": "#080809", "surfaceContainerLow": "#121214", "surfaceContainer": "#161619", "surfaceContainerHigh": "#1e1e22", "surfaceContainerHighest": "#28282d",
+    "background": "#0a0a0b", "backgroundText": "#ededef", "outline": "#3a3a40",
+    "error": "#ff6b6b", "warning": "#f5a524", "info": "#8ab4f8"
+  },
+  "light": {
+    "name": "Black and red", "matugen_type": "scheme-fidelity",
+    "primary": "#c62a2f", "primaryText": "#ffffff", "primaryContainer": "#fbdcdc", "secondary": "#55555c",
+    "surfaceTint": "#c62a2f", "surface": "#fafaf9", "surfaceText": "#1a1a1c", "surfaceVariant": "#e4e4e2", "surfaceVariantText": "#55555c",
+    "surfaceContainerLowest": "#ffffff", "surfaceContainerLow": "#f6f6f4", "surfaceContainer": "#f0f0ee", "surfaceContainerHigh": "#e8e8e6", "surfaceContainerHighest": "#dededb",
+    "background": "#f7f7f5", "backgroundText": "#1a1a1c", "outline": "#c2c2bf",
+    "error": "#b3261e", "warning": "#a15c00", "info": "#1f5fbf"
+  }
+}

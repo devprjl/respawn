@@ -1,0 +1,3 @@
+{ "id": "themeButton", "name": "Light/dark button", "description": "Instant light/dark switch for the whole desktop, with a crossfade",
+  "version": "1.1.0", "author": "local", "type": "composite", "capabilities": ["daemon", "dankbar-widget"], "icon": "contrast",
+  "components": { "daemon": "./ThemeSwitch.qml", "widget": "./ThemeButton.qml" }, "permissions": [] }
