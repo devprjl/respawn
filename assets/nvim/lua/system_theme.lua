@@ -65,6 +65,12 @@ function M.setup()
   local group = vim.api.nvim_create_augroup("system_theme", { clear = true })
   -- Also covers the theme picker, <leader>ub and <leader>uT, which recompile the current cache.
   vim.api.nvim_create_autocmd("User", { group = group, pattern = "NvThemeReload", callback = write_stamp })
+  -- Windows Terminal doesn't report a change by itself: theme.exe sends this signal, and nvim asks again.
+  vim.api.nvim_create_autocmd("Signal", {
+    group = group,
+    pattern = "SIGUSR1",
+    callback = function() vim.api.nvim_ui_send "\027]11;?\027\\" end,
+  })
   vim.api.nvim_create_autocmd("TermResponse", {
     group = group,
     callback = function(ev)

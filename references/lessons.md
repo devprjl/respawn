@@ -36,6 +36,15 @@ No names, addresses, network names or serial numbers: this file is public.
 ## Windows
 - Win+L can't be taken by a program. See windows.md.
 - `DisableLockWorkstation` blocks every way of locking, not only the shortcut. That's why `lock.ps1` exists.
+- **`lock.ps1` can't work as a normal user:** only an administrator may write `HKCU\...\Policies`. Create a scheduled task (`respawn-lock`, highest rights, command fixed inside
+  the task) that allows locking, locks and blocks again. `lock.ps1` then only runs `schtasks /run /tn respawn-lock`.
+- **Administrator prompts can stay hidden** behind other windows and time out as "canceled by the user". Show a small window on top first, then ask.
+- The GlazeWM installer brings Zebar along. It needs `shell-exec zebar` in `startup_commands`.
+- **WSL opens slowly** because it shuts down when idle: `instanceIdleTimeout=-1` under `[general]` in `.wslconfig`, and `appendWindowsPath=false` in `wsl.conf`.
+- The user had the light/dark icon removed from the bar and wanted it back soon after: keep it, and make every app follow. Windows Terminal: `disableAnimations` on.
+- HKCU startup entries are switched off reversibly in `Explorer\StartupApproved\Run` (first byte 3). Don't delete them.
+- From PowerShell, quotes and pipes inside `wsl ... bash -c '...'` get torn apart; one broken command left an editor hanging. Put longer commands in a script file and run that.
+- `wsl -d X -- cmd` goes through the login shell, `--exec` doesn't.
 
 ## Downloads
 - GitHub allows 60 anonymous requests per hour. Many tools in a row can hit that ("HTTP 403"). Log in with `gh` first and set `GITHUB_TOKEN=$(gh auth token)`, or wait.

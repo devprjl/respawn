@@ -1,6 +1,7 @@
 {
   "$schema": "https://aka.ms/terminal-profiles-schema",
   "copyOnSelect": false,
+  "disableAnimations": true,
   "theme": "system",
   "useAcrylicInTabRow": false,
   "profiles": {

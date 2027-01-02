@@ -1,0 +1,10 @@
+# goes to %USERPROFILE%\.wslconfig; adjust memory (a third of the PC's) and the drive
+[general]
+# never shut the distro down when idle, so a new terminal doesn't wait for a boot
+instanceIdleTimeout=-1
+
+[wsl2]
+memory=12GB
+swap=4GB
+swapFile=D:\\wsl-swap.vhdx
+defaultVhdSize=400GB

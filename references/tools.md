@@ -20,7 +20,7 @@ After Rex, the user named Ghostty, Alacritty, kitty and WezTerm.
 |---|---|---|
 | macOS | Rex, then Ghostty (same engine, same feel) | the config started in Ghostty |
 | Linux | kitty | tabs, splits, resize mode and sessions are all bundled in `assets/kitty` and tested |
-| Windows | ask: Windows Terminal or WezTerm | kitty has no Windows version and Ghostty no official one. Windows Terminal (MIT) is maintained, preinstalled and bundled here. WezTerm (MIT) can do a resize mode and sessions, but its last stable release is from 2024 |
+| Windows | Windows Terminal (used and tested, January 2027) | kitty has no Windows version and Ghostty no official one. Windows Terminal (MIT) is maintained, preinstalled and bundled here. WezTerm (MIT) can do a resize mode and sessions, but its last stable release is from 2024 |
 
 Alacritty has no tabs or splits, so it only fits together with tmux or zellij.
 
@@ -29,7 +29,7 @@ Alacritty has no tabs or splits, so it only fits together with tmux or zellij.
 | Purpose | Linux | macOS | Windows |
 |---|---|---|---|
 | Tiling | Hyprland (BSD) | OmniWM (GPL), user's config: github.com/devprjl/omniwm-config. Fallback AeroSpace (MIT) | GlazeWM (GPL). Not komorebi: not a standard open-source license |
-| Bar, notifications, lock, menus | DMS (Dux Modular Shell) | OmniWM's own bar | taskbar on auto-hide, or Zebar (GPL): ask |
+| Bar, notifications, lock, menus | DMS (Dux Modular Shell) | OmniWM's own bar | Zebar (GPL) with the bundled bar, taskbar on auto-hide |
 | Launcher | fuzzel | Spotlight and OmniWM's palette | Flow Launcher (MIT) |
 | Login | greetd with the DMS greeter | - | - |
 | Files, PDF, pictures, video | Nautilus, Papers, Loupe, mpv | built in | built in, mpv |

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- The OmniWM bar (omniwm-config) for Windows, in black and red: Arch disc, numbers sharing one sliding underline, icons. -->
+<style>
+  :root { --bg:#0a0a0b; --fg:#ededef; --second:#b8b8b8; --muted:#7a7a82; --accent:#e5484d; --hover:rgb(255 255 255 / 10%); }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f7f7f5; --fg:#1a1a1c; --second:#45433e; --muted:#6e6e76; --accent:#c62a2f; --hover:rgb(0 0 0 / 8%); }
+    #theme .moon { display:none; }
+  }
+  @media (prefers-color-scheme: dark) { #theme .sun { display:none; } }
+  * { box-sizing:border-box; margin:0; user-select:none; cursor:default; }
+  html,body { height:100%; overflow:hidden; }
+  body { display:flex; justify-content:space-between; align-items:center; padding:0 12px; background:var(--bg); color:var(--fg);
+         font:500 14px "Iosevka Nerd Font Mono","Iosevka NFM",monospace; }
+  #left, #right { display:flex; align-items:center; height:100%; }
+  #left { gap:10px; } #right { gap:8px; }
+  button { font:inherit; color:inherit; border:0; background:none; padding:0; }
+  #arch { width:22px; height:22px; border-radius:50%; background:var(--accent); display:grid; place-items:center; transition:transform .15s; }
+  #arch:hover { transform:scale(1.12); }
+  #arch svg { width:14px; height:14px; margin-top:-2px; fill:var(--bg); }
+  #spaces { position:relative; display:flex; height:28px; }
+  #spaces button { width:28px; height:28px; border-radius:6px; color:var(--second); transition:color .15s, background .15s; }
+  #spaces button:hover, .icon:hover { background:var(--hover); }
+  #spaces button.focused { color:var(--fg); font-weight:700; }
+  #line { position:absolute; bottom:1px; left:6px; width:16px; height:2px; border-radius:1px; background:var(--accent);
+          transition:transform .15s cubic-bezier(.2,.9,.2,1), opacity .15s; }
+  .icon { width:30px; height:26px; border-radius:6px; display:grid; place-items:center; transition:background .15s, opacity .15s, transform .12s; }
+  .icon svg { width:18px; height:18px; display:block; fill:none; stroke:var(--fg); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+  .icon .fill { fill:var(--fg); stroke:none; }
+  #vol .mute, #vol.off .on, #net .wifi, #net.wl .lan { display:none; }
+  #vol.off .mute, #net.wl .wifi { display:inline; }
+  .icon:active { transform:scale(.88); }
+  .off { opacity:.45; }
+  #paused { color:var(--accent); }
+  #clock { margin-left:8px; white-space:pre; }
+  #clock i { font-style:normal; color:var(--muted); margin-right:12px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div id="left">
+  <button id="arch" title="Terminal"><svg viewBox="0 0 24 24"><path d="M11.39 0.605C10.376 3.092 9.764 4.72 8.635 7.132C9.328 7.866 10.178 8.721 11.558 9.686C10.074 9.076 9.062 8.462 8.306 7.826C6.86 10.842 4.596 15.138 0 23.395C3.612 21.31 6.412 20.025 9.021 19.533C8.903 19.026 8.846 18.507 8.85 17.986L8.853 17.871C8.911 15.556 10.114 13.776 11.54 13.898C12.966 14.018 14.074 15.994 14.018 18.307C14.009 18.725 13.96 19.141 13.872 19.55C16.452 20.055 19.224 21.337 22.786 23.394C22.084 22.101 21.456 20.935 20.857 19.824C19.914 19.094 18.931 18.142 16.924 17.111C18.304 17.47 19.291 17.883 20.061 18.345C13.971 7.011 13.479 5.505 11.391 0.605Z"/></svg></button>
+  <div id="spaces"><div id="line"></div></div>
+</div>
+<div id="right">
+  <span id="paused" hidden>tiling paused</span>
+  <button class="icon" id="theme" title="Light / dark"><svg viewBox="0 0 18 18"><path class="moon" d="M15 10.5A6.5 6.5 0 1 1 7.5 3a5 5 0 0 0 7.5 7.5z"/><g class="sun"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v1.8M9 14.7v1.8M1.5 9h1.8M14.7 9h1.8M3.7 3.7l1.3 1.3M13 13l1.3 1.3M3.7 14.3L5 13M13 5l1.3-1.3"/></g></svg></button>
+  <button class="icon" id="bt" title="Bluetooth settings"><svg viewBox="0 0 18 18"><path d="M5 6l8 6-4 4V2l4 4-8 6"/></svg></button>
+  <button class="icon" id="vol"><svg viewBox="0 0 18 18"><path class="fill" d="M2 7h3l4-4v12l-4-4H2z"/><path class="on" d="M12 6.5q2 2.5 0 5M14.5 4q3.5 5 0 10"/><path class="mute" d="M12 7l4 4M16 7l-4 4"/></svg></button>
+  <button class="icon" id="net" title="Network settings"><svg viewBox="0 0 18 18"><g class="lan"><path class="fill" d="M6 2h6v4H6zM1 12h6v4H1zM11 12h6v4h-6z"/><path d="M9 6v3M4 12V9h10v3"/></g><g class="wifi"><path d="M2 7.5q7-6 14 0M5 11q4-3.5 8 0"/><circle class="fill" cx="9" cy="14" r="1.5"/></g></svg></button>
+  <span id="clock"><i></i><span></span></span>
+</div>
+<script type="module">
+  import * as zebar from './zebar.js';
+  const $ = id => document.getElementById(id);
+  const p = zebar.createProviderGroup({
+    glazewm: { type: 'glazewm' }, network: { type: 'network' }, audio: { type: 'audio' },
+    day: { type: 'date', formatting: 'EEE d MMM', locale: 'en-US' },
+    time: { type: 'date', formatting: 'h:mm a', locale: 'en-US' },
+  });
+  const run = (program, args) => zebar.shellExec(program, args).catch(console.error);
+  const settings = page => () => run('explorer', 'ms-settings:' + page);
+  $('arch').onclick = () => run('wt', '');
+  $('bt').onclick = settings('bluetooth');
+  $('theme').onclick = () => run('@HOME@/.glzr/respawn/theme.exe', '');
+  $('vol').onclick = () => { const a = p.outputMap.audio, d = a?.defaultPlaybackDevice; if (d) a.setMute(!d.isMuted); };
+  $('vol').oncontextmenu = e => { e.preventDefault(); settings('sound')(); };
+  $('net').onclick = settings('network');
+  $('vol').onwheel = e => {
+    const a = p.outputMap.audio, v = a?.defaultPlaybackDevice?.volume;
+    if (v != null) a.setVolume(Math.max(0, Math.min(100, v + (e.deltaY < 0 ? 2 : -2))));
+  };
+
+  const order = w => w.name === '0' ? 10 : Number(w.name);
+  let last = '';
+  function draw() {
+    const o = p.outputMap, wm = o.glazewm;
+    $('clock').firstElementChild.textContent = o.day?.formatted ?? '';
+    $('clock').lastElementChild.textContent = o.time?.formatted ?? '';
+    const net = o.network?.defaultInterface, out = o.audio?.defaultPlaybackDevice, v = out?.volume, quiet = !out || out.isMuted || !v;
+    $('net').classList.toggle('wl', net?.type === 'wifi');
+    $('net').classList.toggle('off', !net); $('net').title = net ? 'Connected' : 'Not connected';
+    $('vol').classList.toggle('off', quiet); $('vol').title = out ? `Volume ${Math.round(v)}%${out.isMuted ? ', muted' : ''}. Click: mute, scroll: change, right-click: settings` : 'No sound device';
+    $('paused').hidden = !wm?.isPaused;
+    const spaces = [...(wm?.currentWorkspaces ?? [])].sort((a, b) => order(a) - order(b));
+    const state = JSON.stringify(spaces.map(w => [w.name, w.isDisplayed]));
+    if (state === last) return;
+    last = state;
+    $('spaces').replaceChildren(...spaces.map(w => {
+      const b = document.createElement('button');
+      b.textContent = w.name;
+      b.className = w.isDisplayed ? 'focused' : '';
+      b.onclick = () => p.outputMap.glazewm.runCommand(`focus --workspace ${w.name}`);
+      return b;
+    }), line);
+    const at = spaces.findIndex(w => w.isDisplayed);
+    line.style.opacity = at < 0 ? 0 : 1;
+    void line.offsetWidth;
+    if (at >= 0) line.style.transform = `translateX(${at * 28}px)`;
+  }
+  const line = $('line');
+  p.onOutput(draw); draw();
+</script>
+</body>
+</html>

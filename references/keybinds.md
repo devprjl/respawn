@@ -18,6 +18,7 @@ Layers matter more than single keys. For a new window manager or terminal, trans
 |---|---|---|---|
 | Terminal | `Super+Enter` | `Super+Enter` | - |
 | Close window | `Super+Q` | `Super+Q` | `Option+C` |
+| Quit the window manager | - | `Super+Shift+Q` | - |
 | Focus left / down / up / right | `Super+{H,J,K,L}` | `Super+{H,J,K,L}` | `Option+{H,J,K,L}` |
 | Move window | `Super+Shift+{H,J,K,L}` | `Super+Shift+{H,J,K,L}` | `Option+Shift+{H,J,K,L}` |
 | Resize | `Ctrl+Super+{H,J,K,L}` | `Ctrl+Super+{H,J,K,L}` | `Ctrl+Option+{H,J,K,L}` |
