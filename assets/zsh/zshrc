@@ -43,11 +43,11 @@ add-zsh-hook precmd vcs_info
 setopt prompt_subst
 PROMPT='%F{blue}%~%f${vcs_info_msg_0_} %(?.%F{green}.%F{red})❯%f '
 
-# Tab title: the running command, or the folder while waiting at the prompt
-if [[ -t 1 && $TERM != dumb ]]; then
+# Tab title: the folder, or the command once it has run for a second (so "ls" never flashes by)
+if [[ -t 1 && $TERM != dumb ]] && zmodload zsh/zselect; then
   _title() { local t=${(V)1//$'\n'/ }; (( $#t > 40 )) && t="${t[1,39]}…"; printf '\e]2;%s\a' "$t"; }
-  _title_prompt() { _title "${(%):-%1~}"; }
-  _title_command() { _title "$1"; }
+  _title_prompt() { [[ -n $_title_wait ]] && kill $_title_wait 2>/dev/null; _title_wait=; _title "${(%):-%1~}"; }
+  _title_command() { { zselect -t 100; _title "$1" } </dev/null &! _title_wait=$!; }
   add-zsh-hook precmd _title_prompt
   add-zsh-hook preexec _title_command
 fi
